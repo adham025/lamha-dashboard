@@ -181,7 +181,10 @@ export async function setStatus(orderId: string, status: string, note?: string, 
 
 /** Uploads the edited file into the customer's folder, then records it as a new version. */
 export async function uploadEdited(order: OrderFull, item: OrderItem, file: File) {
-  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '')
+  const { assertSafeStaffImage } = await import('./imageUploadSafety')
+  await assertSafeStaffImage(file)
+  const sniff = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg'
+  const ext = sniff === 'jpg' ? 'jpg' : sniff
   const path = `${order.profile_id}/order_${order.id.slice(0, 8)}_${item.id.slice(0, 8)}_${Date.now()}.${ext}`
   const up = await supabase.storage.from('results').upload(path, file, {
     contentType: file.type || 'image/jpeg',
