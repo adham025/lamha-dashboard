@@ -20,6 +20,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('lang')
+    if (q === 'ar' || q === 'en') {
+      void i18n.changeLanguage(q)
+    }
+  }, [i18n])
+
+  useEffect(() => {
     const apply = (lng: string) => {
       const base = lng.split('-')[0] ?? 'en'
       setCurrentLanguage(base)
