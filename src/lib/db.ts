@@ -48,6 +48,8 @@ export type Upload = {
   profile_id: string
   storage_path: string
   moderation: 'pending' | 'approved' | 'flagged' | 'rejected'
+  scan_status: 'pending' | 'clean' | 'rejected' | 'error' | null
+  scan_note: string | null
   created_at: string
   profiles: NamedProfile
 }
@@ -77,7 +79,7 @@ export const fetchUploads = () =>
   unwrap<Upload[]>(
     supabase
       .from('uploads')
-      .select('id, profile_id, storage_path, moderation, created_at, profiles(display_name)')
+      .select('id, profile_id, storage_path, moderation, scan_status, scan_note, created_at, profiles(display_name)')
       .order('created_at', { ascending: false }),
   )
 

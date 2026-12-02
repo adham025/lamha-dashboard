@@ -4,6 +4,7 @@ import { PageHeader, Panel } from '../components/ui'
 import { DataTable, type Column } from '../components/DataTable'
 import { FormDrawer, type Field, type FormValues } from '../components/FormDrawer'
 import { ImageViewer } from '../components/ImageViewer'
+import UploadScanPanel from '../components/UploadScanPanel'
 import {
   fetchModerationMedia, fetchDiscounts, fetchConfig,
   fetchNotifications, deleteRows, updateRow, insertRow, updateConfig,
@@ -48,7 +49,30 @@ export function Moderation() {
       ),
     },
     { header: 'Customer', render: (u) => <span className="font-medium">{u.profiles?.display_name ?? 'Guest'}</span> },
-    { header: 'Status', render: (u) => <span className={'font-semibold capitalize ' + (modColor[u.moderation] ?? '')}>{u.moderation}</span> },
+    {
+      header: 'Review',
+      render: (u) => (
+        <span className={'font-semibold capitalize ' + (modColor[u.moderation] ?? '')}>{u.moderation}</span>
+      ),
+    },
+    {
+      header: 'Scan',
+      render: (u) => (
+        <span
+          className={
+            'text-sm capitalize ' +
+            (u.scan_status === 'rejected'
+              ? 'text-[var(--color-danger)]'
+              : u.scan_status === 'pending'
+                ? 'text-[var(--color-warn)]'
+                : 'text-[var(--color-muted)]')
+          }
+          title={u.scan_note ?? undefined}
+        >
+          {u.scan_status ?? 'pending'}
+        </span>
+      ),
+    },
     { header: 'Uploaded', render: (u) => <span className="text-[var(--color-muted)]">{new Date(u.created_at).toLocaleDateString('en-GB')}</span> },
   ]
   const FIELDS: Field[] = [{
@@ -58,7 +82,11 @@ export function Moderation() {
 
   return (
     <div>
-      <PageHeader title="Uploads" subtitle="Photos customers have uploaded. Flag or reject anything that breaks the rules before it goes to a studio." />
+      <PageHeader
+        title="Uploads"
+        subtitle="Review photos for policy. Automatic scan only blocks non-image files — approve here if a good photo was flagged by mistake."
+      />
+      <UploadScanPanel />
       <DataTable rows={rows} getId={(u) => u.id} columns={columns} loading={isLoading}
         onView={setViewing} onEdit={setEditing} onDelete={(ids) => del.mutate(ids)} emptyText="Nothing to review." />
       <FormDrawer open={!!editing} onClose={() => setEditing(null)} title="Review upload" fields={FIELDS}
