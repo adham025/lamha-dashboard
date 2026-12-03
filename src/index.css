@@ -1,17 +1,18 @@
 @import 'tailwindcss';
 
-/* Neutral canvas · forest ink · cream chips · purple CTAs */
+/* Neutral canvas · forest ink · cream highlights · purple CTAs */
 @theme {
   --color-bg: #ffffff;
   --color-panel: #ffffff;
+  --color-surface: #f4f6f5;
   --color-border: #e2e8e4;
   --color-ink: #1f3d2b;
   --color-muted: #5c6b60;
   --color-brand: #1f3d2b;
-  --color-brand-soft: #f8faf9;
+  --color-brand-soft: #eef3ef;
   --color-warm: #e8dcc4;
   --color-accent: #8b5cf6;
-  --color-accent-soft: #ede9fe;
+  --color-accent-soft: #f3efff;
   --color-secondary: #2d5a42;
   --color-success: #16a34a;
   --color-warn: #dc7a06;
@@ -40,7 +41,6 @@ body {
   font-family: 'Almarai', ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Landing marketing (Lapeep-style rhythm) */
 .landing-hero-grid {
   display: grid;
   gap: 2.5rem;
@@ -52,34 +52,73 @@ body {
     gap: 3rem;
   }
 }
+
 .demo-shell {
   border-radius: 1.5rem;
   border: 1px solid var(--color-border);
   background: var(--color-panel);
-  box-shadow: 0 22px 70px -40px rgb(31 61 43 / 0.45);
+  box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--color-brand) 35%, transparent);
   overflow: hidden;
 }
+
 .proof-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: 0.5rem;
   margin-top: 1.5rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-muted);
 }
 .proof-row span {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
 }
+
 .section-soft {
-  background: #f8faf9;
+  background: var(--color-surface);
   border-block: 1px solid var(--color-border);
 }
+
 .journey-step {
   border-radius: 1rem;
   border: 1px solid var(--color-border);
   background: var(--color-panel);
   padding: 1.25rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.journey-step:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 22%, var(--color-border));
+  box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--color-brand) 40%, transparent);
+}
+
+.landing-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--color-brand) 25%, transparent);
+}
+
+.icon-tile-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.icon-tile-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
