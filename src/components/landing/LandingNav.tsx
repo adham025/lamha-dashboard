@@ -14,7 +14,7 @@ export default function LandingNav() {
   const linkClass = (path: string) =>
     'text-sm font-semibold transition-colors ' +
     (location.pathname === path
-      ? 'text-[var(--color-accent)]'
+      ? 'text-[var(--color-brand)]'
       : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]')
 
   useEffect(() => setOpen(false), [location.pathname])
@@ -39,7 +39,7 @@ export default function LandingNav() {
           <button
             type="button"
             onClick={switchLanguage}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-muted)] hover:text-[var(--color-accent)]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-muted)] hover:text-[var(--color-brand)]"
             aria-label={t('nav.switchLangAria')}
           >
             <Globe size={ICON_SIZE_NAV} strokeWidth={ICON_STROKE} />

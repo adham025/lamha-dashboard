@@ -6,13 +6,13 @@ export default function LandingFooter() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-panel)] py-10 text-center text-xs text-[var(--color-muted)]">
       <div className="flex flex-wrap justify-center gap-5 font-semibold">
-        <Link to="/legal/privacy" className="hover:text-[var(--color-accent)]">
+        <Link to="/legal/privacy" className="hover:text-[var(--color-brand)]">
           {t('footer.privacy')}
         </Link>
-        <Link to="/legal/terms" className="hover:text-[var(--color-accent)]">
+        <Link to="/legal/terms" className="hover:text-[var(--color-brand)]">
           {t('footer.terms')}
         </Link>
-        <Link to="/legal/refund" className="hover:text-[var(--color-accent)]">
+        <Link to="/legal/refund" className="hover:text-[var(--color-brand)]">
           {t('footer.refunds')}
         </Link>
       </div>

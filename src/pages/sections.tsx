@@ -260,7 +260,7 @@ function ConfigField({
         <select
           value={value}
           onChange={(e) => onChange(row.key, e.target.value)}
-          className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--color-accent)] sm:w-40"
+          className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--color-brand)] sm:w-40"
         >
           <option value="true">Yes</option>
           <option value="false">No</option>
@@ -269,7 +269,7 @@ function ConfigField({
         <input
           value={value}
           onChange={(e) => onChange(row.key, e.target.value)}
-          className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--color-accent)] sm:w-52 sm:text-right"
+          className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--color-brand)] sm:w-52 sm:text-right"
         />
       )}
     </div>

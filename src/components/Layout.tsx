@@ -41,7 +41,7 @@ export default function Layout({ staff }: { staff: StaffMember }) {
                 clsx(
                   'flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors',
                   isActive
-                    ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
+                    ? 'bg-[var(--color-brand-soft)] text-[var(--color-brand)]'
                     : 'text-[var(--color-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-ink)]',
                 )
               }

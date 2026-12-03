@@ -406,7 +406,7 @@ function CopyField({ row, onSave }: { row: ConfigRow; onSave: (key: string, valu
         onChange={(e) => setV(e.target.value)}
         onBlur={() => v !== row.value && onSave(row.key, v)}
         rows={2}
-        className="min-h-[60px] w-full max-w-xl rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+        className="min-h-[60px] w-full max-w-xl rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-brand)]"
       />
     </div>
   )
