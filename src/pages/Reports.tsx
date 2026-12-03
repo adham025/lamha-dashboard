@@ -102,8 +102,8 @@ export default function Reports() {
               <YAxis yAxisId="left" tickLine={false} axisLine={false} fontSize={11} />
               <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} fontSize={11} />
               <Tooltip />
-              <Bar yAxisId="left" dataKey="orders" fill="#ff6b5b" radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="right" dataKey="revenue" fill="#14213d" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="left" dataKey="orders" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="right" dataKey="revenue" fill="#1f3d2b" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

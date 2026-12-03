@@ -1,5 +1,6 @@
 import {
   Briefcase,
+  CheckCircle2,
   Heart,
   ImageUp,
   ShieldCheck,
@@ -8,6 +9,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import AppDemoShell from '../../components/landing/AppDemoShell'
+import AppJourneySection from '../../components/landing/AppJourneySection'
 import FaqSection from '../../components/landing/FaqSection'
 import StoreBadges from '../../components/landing/StoreBadges'
 import { ICON_STROKE } from '../../lib/icons'
@@ -22,29 +25,15 @@ export default function LandingPage() {
   return (
     <main>
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
-          <HeroCopy t={t} />
-          <div className="relative">
-            <img
-              src="/landing/hero.jpg"
-              width={1400}
-              height={933}
-              alt=""
-              className="aspect-[4/3] w-full rounded-3xl border border-[var(--color-border)] object-cover shadow-lg"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <img
-              src="/landing/portrait.jpg"
-              width={320}
-              height={320}
-              alt=""
-              className="absolute -bottom-6 -left-4 hidden w-36 rounded-2xl border-4 border-[var(--color-panel)] object-cover shadow-md sm:block lg:-left-8 lg:w-44"
-              loading="lazy"
-            />
+        <div className="mx-auto max-w-6xl px-5 py-14 lg:py-20">
+          <div className="landing-hero-grid">
+            <HeroCopy t={t} />
+            <AppDemoShell />
           </div>
         </div>
       </section>
+
+      <AppJourneySection />
 
       <section id="services" className="border-t border-[var(--color-border)] bg-[var(--color-panel)] py-16">
         <ServicesSection t={t} cardKeys={cardKeys} cardIcons={cardIcons} />
@@ -66,16 +55,31 @@ export default function LandingPage() {
 function HeroCopy({ t }: { t: (k: string) => string }) {
   return (
     <div>
-      <p className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--color-accent)]">{t('hero.kicker')}</p>
-      <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.65rem]">
+      <p className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--color-brand)]">{t('hero.kicker')}</p>
+      <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">
         {t('hero.title')}
         <br />
-        <span className="text-[var(--color-accent)]">{t('hero.titleAccent')}</span>
+        <em className="not-italic text-[var(--color-accent)]">{t('hero.titleAccent')}</em>
       </h1>
-      <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[var(--color-muted)]">{t('hero.body')}</p>
+      <p className="mt-4 text-base font-medium text-[var(--color-ink)]">{t('hero.lead')}</p>
+      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--color-muted)]">{t('hero.body')}</p>
       <div className="mt-8">
         <p className="mb-3 text-sm font-semibold text-[var(--color-ink)]">{t('download.label')}</p>
         <StoreBadges />
+      </div>
+      <div className="proof-row">
+        <span>
+          <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
+          {t('hero.proof1')}
+        </span>
+        <span>
+          <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
+          {t('hero.proof2')}
+        </span>
+        <span>
+          <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
+          {t('hero.proof3')}
+        </span>
       </div>
     </div>
   )
@@ -104,7 +108,7 @@ function ServicesSection({
               key={key}
               className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-5 text-start shadow-sm"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-brand-soft)] text-[var(--color-brand)]">
                 <Icon size={22} strokeWidth={ICON_STROKE} />
               </div>
               <div className="mt-3 font-bold">{t(`cards.${key}.title`)}</div>
