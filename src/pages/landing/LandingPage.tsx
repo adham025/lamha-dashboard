@@ -24,7 +24,7 @@ export default function LandingPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-[var(--color-bg)]">
         <div className="mx-auto max-w-6xl px-5 py-14 lg:py-20">
           <div className="landing-hero-grid">
             <HeroCopy t={t} />
@@ -104,11 +104,8 @@ function ServicesSection({
         {cardKeys.map((key, i) => {
           const Icon = cardIcons[i]!
           return (
-            <div
-              key={key}
-              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-5 text-start shadow-sm"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-brand-soft)] text-[var(--color-brand)]">
+            <div key={key} className="landing-card text-start">
+              <div className="icon-tile-brand h-11 w-11">
                 <Icon size={22} strokeWidth={ICON_STROKE} />
               </div>
               <div className="mt-3 font-bold">{t(`cards.${key}.title`)}</div>

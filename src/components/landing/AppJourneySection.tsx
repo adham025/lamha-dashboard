@@ -1,13 +1,13 @@
-import { CheckCircle2, Smartphone, Truck, Wallet, Wand2 } from 'lucide-react'
+import { CheckCircle2, Smartphone, Sparkles, Truck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ICON_STROKE } from '../../lib/icons'
 import SectionHeading from './SectionHeading'
 
 const steps = [
-  { key: 'upload', icon: Smartphone },
-  { key: 'edit', icon: Wand2 },
-  { key: 'pay', icon: Wallet },
-  { key: 'track', icon: Truck },
+  { key: 'upload', icon: Smartphone, tile: 'brand' as const },
+  { key: 'edit', icon: Sparkles, tile: 'brand' as const },
+  { key: 'approve', icon: CheckCircle2, tile: 'accent' as const },
+  { key: 'track', icon: Truck, tile: 'brand' as const },
 ] as const
 
 export default function AppJourneySection() {
@@ -24,12 +24,15 @@ export default function AppJourneySection() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => {
             const Icon = step.icon
+            const tile = step.tile === 'accent' ? 'icon-tile-accent' : 'icon-tile-brand'
             return (
               <article key={step.key} className="journey-step">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-brand-soft)] text-[var(--color-brand)]">
+                <div className={`${tile} h-11 w-11`}>
                   <Icon size={22} strokeWidth={ICON_STROKE} />
                 </div>
-                <h3 className="mt-3 text-base font-bold">{t(`journey.steps.${step.key}.title`)}</h3>
+                <h3 className="mt-3 text-base font-bold text-[var(--color-ink)]">
+                  {t(`journey.steps.${step.key}.title`)}
+                </h3>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
                   {t(`journey.steps.${step.key}.body`)}
                 </p>
