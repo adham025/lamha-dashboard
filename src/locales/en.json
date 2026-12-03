@@ -14,7 +14,44 @@
     "kicker": "Print studio, delivered",
     "title": "Your photo perfected.",
     "titleAccent": "Printed. Delivered.",
-    "body": "Passport sheets, restored memories, and studio portraits — edited by hand, printed with care, brought to your door."
+    "lead": "The same flow as the Lamha app — upload, approve edits, pay, and track delivery.",
+    "body": "Passport sheets, restored memories, and studio portraits — edited by hand, printed with care, brought to your door.",
+    "proof1": "Human editing",
+    "proof2": "InstaPay deposit",
+    "proof3": "Delivered in Egypt"
+  },
+  "journey": {
+    "kicker": "Inside the app",
+    "title": "From your phone to your door.",
+    "subtitle": "No studio visit. Pick a service, upload a photo, approve the edit, pay the deposit, and follow the order in the app.",
+    "demoLabel": "Lamha app",
+    "screenStudio": "Studio",
+    "screenStudioHint": "Choose service & upload your photo",
+    "upload": "Upload",
+    "edit": "Studio edits your photo",
+    "pay": "Pay deposit (InstaPay)",
+    "deliver": "Print & deliver",
+    "proof1": "Guest mode — no account needed to start",
+    "proof2": "You approve before print",
+    "proof3": "Track every order step",
+    "steps": {
+      "upload": {
+        "title": "Pick & upload",
+        "body": "Passport, restore, portrait — choose size and finish in Studio, just like the app."
+      },
+      "edit": {
+        "title": "Human editing",
+        "body": "Our studio team edits by hand. You review and approve before anything prints."
+      },
+      "pay": {
+        "title": "Pay your deposit",
+        "body": "InstaPay address and amount from app settings — same checkout flow in the APK."
+      },
+      "track": {
+        "title": "Print & deliver",
+        "body": "Status updates in Orders: payment, editing, printing, delivery, done."
+      }
+    }
   },
   "services": {
     "title": "Services",
