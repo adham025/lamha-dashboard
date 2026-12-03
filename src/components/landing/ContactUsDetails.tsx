@@ -15,7 +15,7 @@ export default function ContactUsDetails() {
   const waDisplay = data?.support_whatsapp?.trim() ?? ''
   const waDigits = waDisplay.replace(/\D/g, '')
   const row = 'flex flex-wrap items-center gap-2 text-[15px] text-[var(--color-ink)]'
-  const icon = 'shrink-0 text-[var(--color-accent)]'
+  const icon = 'shrink-0 text-[var(--color-brand)]'
 
   return (
     <section className="mt-10 border-t border-[var(--color-border)] pt-8">
@@ -28,7 +28,7 @@ export default function ContactUsDetails() {
               href={waDigits ? `https://wa.me/${waDigits}` : '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium hover:text-[var(--color-accent)] hover:underline"
+              className="font-medium hover:text-[var(--color-brand)] hover:underline"
               dir="ltr"
             >
               {waDisplay}
@@ -38,7 +38,7 @@ export default function ContactUsDetails() {
         {email ? (
           <div className={row}>
             <Mail size={20} strokeWidth={ICON_STROKE} className={icon} />
-            <a href={`mailto:${email}`} className="font-medium hover:text-[var(--color-accent)] hover:underline">
+            <a href={`mailto:${email}`} className="font-medium hover:text-[var(--color-brand)] hover:underline">
               {email}
             </a>
           </div>

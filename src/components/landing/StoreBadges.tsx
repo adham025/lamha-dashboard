@@ -40,7 +40,7 @@ function BadgeLink({
     'inline-flex h-12 min-w-[150px] items-center gap-2.5 rounded-xl px-3.5 transition active:scale-[0.98] sm:h-[52px] sm:min-w-[170px] sm:px-4 ' +
     (dark
       ? 'bg-[var(--color-accent)] text-white hover:opacity-95'
-      : 'border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-ink)] hover:border-[var(--color-accent)]') +
+      : 'border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-ink)] hover:border-[var(--color-brand)]') +
     (disabled ? ' pointer-events-none opacity-55' : '')
 
   return (

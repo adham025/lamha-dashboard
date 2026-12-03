@@ -21,7 +21,7 @@ function FaqItem({ question, answer, defaultOpen = false }: { question: string; 
         <ChevronDown
           size={22}
           strokeWidth={ICON_STROKE}
-          className={'shrink-0 text-[var(--color-accent)] transition-transform ' + (open ? 'rotate-180' : '')}
+          className={'shrink-0 text-[var(--color-brand)] transition-transform ' + (open ? 'rotate-180' : '')}
         />
       </button>
       {open ? <p className="pt-1 text-sm leading-relaxed text-[var(--color-muted)]">{answer}</p> : null}

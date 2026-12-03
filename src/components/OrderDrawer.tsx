@@ -15,7 +15,7 @@ const EGP = (n: number) => `${Math.round(n).toLocaleString()} EGP`
 const when = (iso: string) => new Date(iso).toLocaleString('en-GB')
 
 const inputCls =
-  'w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]'
+  'w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-brand)]'
 const btn = 'rounded-lg px-3.5 py-2 text-sm font-semibold disabled:opacity-50'
 const primary = btn + ' bg-[var(--color-accent)] text-white hover:opacity-90'
 const danger = btn + ' border border-[var(--color-danger)] text-[var(--color-danger)] hover:bg-rose-50'

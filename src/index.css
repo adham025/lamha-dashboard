@@ -1,15 +1,17 @@
 @import 'tailwindcss';
 
-/* Lamha admin theme — same tokens as Zad (`zad_site` / `zad_super_admin`). */
+/* Lamha: navy ~60%, cream ~30%, coral ~10% (primary buttons only). */
 @theme {
-  --color-bg: #faf4ff;
+  --color-bg: #f4ede0;
   --color-panel: #ffffff;
-  --color-border: #e3e8f2;
-  --color-ink: #1b2027;
-  --color-muted: #8793a8;
-  --color-accent: #6c358e;
-  --color-accent-soft: #f0e5f8;
-  --color-secondary: #ffcc54;
+  --color-border: #d9d2c6;
+  --color-ink: #14213d;
+  --color-muted: #5c6578;
+  --color-brand: #14213d;
+  --color-brand-soft: #ebe4d6;
+  --color-accent: #ff6b5b;
+  --color-accent-soft: #ebe4d6;
+  --color-secondary: #2d3f5c;
   --color-success: #16a34a;
   --color-warn: #dc7a06;
   --color-danger: #f05252;
@@ -32,8 +34,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Legal pages switch to this for the Arabic reading (matches the mobile
-   app's Arabic font, Almarai). */
 .font-arabic,
 .font-arabic * {
   font-family: 'Almarai', ui-sans-serif, system-ui, sans-serif;

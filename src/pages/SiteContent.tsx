@@ -120,7 +120,7 @@ function FaqDrawer({
 }) {
   const [draft, setDraft] = useState(row)
   const area =
-    'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]'
+    'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-brand)]'
   const set = (patch: Partial<FaqRow>) => setDraft({ ...draft, ...patch })
 
   return (
@@ -234,7 +234,7 @@ function EditFields({
 }) {
   const set = (patch: Partial<CmsPageRow>) => setDraft({ ...draft, ...patch })
   const area =
-    'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]'
+    'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm outline-none focus:border-[var(--color-brand)]'
 
   return (
     <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
