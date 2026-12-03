@@ -14,7 +14,7 @@ export default function AppDemoShell() {
 
   return (
     <div className="demo-shell">
-      <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-brand-soft)] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-warm)]/40 px-4 py-3">
         <span className="text-xs font-bold uppercase tracking-wide text-[var(--color-brand)]">
           {t('journey.demoLabel')}
         </span>
@@ -23,7 +23,7 @@ export default function AppDemoShell() {
         </span>
       </div>
       <div className="space-y-3 p-4">
-        <div className="rounded-xl bg-[var(--color-bg)] p-3">
+        <div className="rounded-xl bg-[var(--color-brand-soft)] p-3">
           <p className="text-xs font-semibold text-[var(--color-muted)]">{t('journey.screenStudio')}</p>
           <p className="mt-1 text-sm font-bold text-[var(--color-ink)]">{t('journey.screenStudioHint')}</p>
         </div>

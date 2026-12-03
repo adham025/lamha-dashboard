@@ -4,7 +4,7 @@
   "description": "Photo editing and print delivery in Egypt.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#e8dcc4",
+  "background_color": "#ffffff",
   "theme_color": "#1f3d2b",
   "lang": "en",
   "icons": [
