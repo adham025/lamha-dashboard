@@ -1,6 +1,6 @@
 import { Camera, CheckCircle2, Package, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { ICON_STROKE } from '../../lib/icons'
+import IconTile from './IconTile'
 
 /** Phone-style preview of the Lamha app (marketing). */
 export default function AppDemoShell() {
@@ -27,21 +27,16 @@ export default function AppDemoShell() {
           <p className="text-xs font-semibold text-[var(--color-muted)]">{t('journey.screenStudio')}</p>
           <p className="mt-1 text-sm font-bold text-[var(--color-ink)]">{t('journey.screenStudioHint')}</p>
         </div>
-        {steps.map((s, i) => {
-          const Icon = s.icon
-          return (
-            <div
-              key={s.label}
-              className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-2.5"
-            >
-              <div className="icon-tile-brand h-9 w-9">
-                <Icon size={18} strokeWidth={ICON_STROKE} />
-              </div>
-              <span className="flex-1 text-sm font-semibold text-[var(--color-ink)]">{s.label}</span>
-              <span className="text-xs font-bold tabular-nums text-[var(--color-muted)]">{i + 1}</span>
-            </div>
-          )
-        })}
+        {steps.map((s, i) => (
+          <div
+            key={s.label}
+            className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-2.5"
+          >
+            <IconTile icon={s.icon} />
+            <span className="flex-1 text-sm font-semibold text-[var(--color-ink)]">{s.label}</span>
+            <span className="text-xs font-bold tabular-nums text-[var(--color-muted)]">{i + 1}</span>
+          </div>
+        ))}
       </div>
     </div>
   )
