@@ -13,6 +13,7 @@ import AppDemoShell from '../../components/landing/AppDemoShell'
 import AppJourneySection from '../../components/landing/AppJourneySection'
 import FaqSection from '../../components/landing/FaqSection'
 import StoreBadges from '../../components/landing/StoreBadges'
+import IconTile from '../../components/landing/IconTile'
 import { ICON_STROKE } from '../../lib/icons'
 
 type CardKey = 'restore' | 'passport' | 'retouch' | 'cartoon' | 'headshot' | 'wedding'
@@ -105,9 +106,7 @@ function ServicesSection({
           const Icon = cardIcons[i]!
           return (
             <div key={key} className="landing-card text-start">
-              <div className="icon-tile-brand h-11 w-11">
-                <Icon size={22} strokeWidth={ICON_STROKE} />
-              </div>
+              <IconTile icon={Icon} />
               <div className="mt-3 font-bold">{t(`cards.${key}.title`)}</div>
               <p className="mt-1 text-sm text-[var(--color-muted)]">{t(`cards.${key}.blurb`)}</p>
             </div>
