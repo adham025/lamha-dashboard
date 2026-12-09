@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 
-# Secrets — .env holds the anon key locally; keep it out of git. On Vercel set
+# Secrets: .env holds the anon key locally; keep it out of git. On Vercel set
 # env vars in the project settings instead. NEVER commit a service_role key.
 .env
 .env.*

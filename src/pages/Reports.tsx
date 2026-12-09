@@ -36,7 +36,7 @@ function avgHours(orders: OrderFull[], events: { order_id: string; kind: string;
   const spans = [...first].map(([id, t]) => (t - (created.get(id) ?? t)) / 36e5).filter((h) => h >= 0)
   return spans.length ? spans.reduce((a, b) => a + b, 0) / spans.length : null
 }
-const fmtHours = (h: number | null) => (h == null ? '—' : h < 48 ? `${h.toFixed(1)} h` : `${(h / 24).toFixed(1)} days`)
+const fmtHours = (h: number | null) => (h == null ? 'N/A' : h < 48 ? `${h.toFixed(1)} h` : `${(h / 24).toFixed(1)} days`)
 
 export default function Reports() {
   const serviceLabels = useServiceLabels().data
@@ -82,18 +82,18 @@ export default function Reports() {
       <PageHeader title="Reports" subtitle="Money in, what’s still to collect, and how fast orders move. Printing costs aren’t tracked here." />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Orders (paid)" value={loading ? '—' : String(live.length)} hint={`${all.length} placed in total`} />
-        <StatCard label="Money received" value={loading ? '—' : EGP(collected)} hint="deposits + cash collected" />
-        <StatCard label="Cash still to collect" value={loading ? '—' : EGP(outstanding)} hint="approved → out for delivery" />
-        <StatCard label="Revision requests" value={loading ? '—' : String(revisions)} hint="across paid orders" />
-        <StatCard label="Studio costs" value={loading ? '—' : EGP(studioCost)} hint="delivered orders" />
-        <StatCard label="Margin before printing" value={loading ? '—' : EGP(deliveredRevenue - studioCost)} hint="delivered revenue − studio cost" />
+        <StatCard label="Orders (paid)" value={loading ? '…' : String(live.length)} hint={`${all.length} placed in total`} />
+        <StatCard label="Money received" value={loading ? '…' : EGP(collected)} hint="deposits + cash collected" />
+        <StatCard label="Cash still to collect" value={loading ? '…' : EGP(outstanding)} hint="approved → out for delivery" />
+        <StatCard label="Revision requests" value={loading ? '…' : String(revisions)} hint="across paid orders" />
+        <StatCard label="Studio costs" value={loading ? '…' : EGP(studioCost)} hint="delivered orders" />
+        <StatCard label="Margin before printing" value={loading ? '…' : EGP(deliveredRevenue - studioCost)} hint="delivered revenue − studio cost" />
         <StatCard label="Order → first preview" value={fmtHours(events.data && orders.data ? avgHours(all, events.data, 'status_preview_ready') : null)} hint="average" />
         <StatCard label="Order → delivered" value={fmtHours(events.data && orders.data ? avgHours(all, events.data, 'status_delivered') : null)} hint="average" />
       </div>
 
       <Panel className="mt-6 p-5">
-        <div className="mb-4 text-sm font-bold">Orders & money received — last 14 days (by order date)</div>
+        <div className="mb-4 text-sm font-bold">Orders & money received: last 14 days (by order date)</div>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ left: -12, right: 8, top: 4 }}>
@@ -102,8 +102,8 @@ export default function Reports() {
               <YAxis yAxisId="left" tickLine={false} axisLine={false} fontSize={11} />
               <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} fontSize={11} />
               <Tooltip />
-              <Bar yAxisId="left" dataKey="orders" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="right" dataKey="revenue" fill="#1f3d2b" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="left" dataKey="orders" fill="#202020" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="right" dataKey="revenue" fill="#f2c55c" stroke="#202020" strokeWidth={1} radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -1,5 +1,6 @@
 import { CMS_EFFECTIVE_DATE_AR, CMS_EFFECTIVE_DATE_EN } from './cmsEffectiveDate'
 import type { PublicConfig } from './publicConfig'
+import { stripEmDash } from './stripEmDash'
 
 export type PrepareCmsOptions = {
   isArabic?: boolean
@@ -61,5 +62,5 @@ export function prepareCmsMarkdown(
     .replace(/\[EFFECTIVE DATE\]/g, opts?.isArabic ? dateAr : dateEn)
     .replace(/\[تاريخ السريان\]/g, dateAr)
 
-  return out.trim()
+  return stripEmDash(out).trim()
 }

@@ -11,7 +11,7 @@ export const STATUS_LABEL: Record<string, string> = {
   editing: 'At the studio',
   preview_ready: 'Waiting for customer',
   revision_requested: 'Changes requested',
-  approved: 'Approved — to print',
+  approved: 'Approved: to print',
   in_production: 'Printing',
   shipped: 'Out for delivery',
   delivered: 'Delivered',

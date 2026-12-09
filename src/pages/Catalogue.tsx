@@ -75,7 +75,7 @@ const on = (b: boolean) => (
   <span className={'font-medium ' + (b ? 'text-[var(--color-success)]' : 'text-[var(--color-muted)]')}>{b ? 'On' : 'Off'}</span>
 )
 
-/** Services, sizes, finishes, and in-app copy — Zad-style grouped catalogue. */
+/** Services, sizes, finishes, and in-app copy: Zad-style grouped catalogue. */
 export default function Catalogue() {
   const qc = useQueryClient()
   const services = useQuery({ queryKey: ['services'], queryFn: fetchServices })
@@ -130,7 +130,7 @@ export default function Catalogue() {
   const delSvc = useMutation({
     mutationFn: (ids: string[]) => deleteRows('services', ids),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['services'] }),
-    onError: (e: unknown) => alert((e as { message?: string })?.message ?? 'Could not delete — turn it off instead if orders use it.'),
+    onError: (e: unknown) => alert((e as { message?: string })?.message ?? 'Could not delete: turn it off instead if orders use it.'),
   })
 
   const saveSize = useMutation({
@@ -160,7 +160,7 @@ export default function Catalogue() {
   const delSize = useMutation({
     mutationFn: (ids: string[]) => deleteRows('print_sizes', ids),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['sizes'] }),
-    onError: (e: unknown) => alert((e as { message?: string })?.message ?? 'Could not delete — switch it off instead if it is used by orders.'),
+    onError: (e: unknown) => alert((e as { message?: string })?.message ?? 'Could not delete: switch it off instead if it is used by orders.'),
   })
 
   const saveFinish = useMutation({
@@ -203,9 +203,9 @@ export default function Catalogue() {
   const sizeCols: Column<Size>[] = [
     { header: 'Size', render: (s) => <span className="font-medium">{s.label}</span> },
     { header: 'Group', render: (s) => <span className="capitalize text-[var(--color-muted)]">{s.grp}</span> },
-    { header: 'Detail', render: (s) => <span className="text-[var(--color-muted)]">{s.detail || '—'}</span> },
+    { header: 'Detail', render: (s) => <span className="text-[var(--color-muted)]">{s.detail || 'N/A'}</span> },
     { header: 'Price', render: (s) => <span className="font-semibold tabular-nums">{s.price} EGP</span> },
-    { header: 'Qty presets', render: (s) => <span className="text-[var(--color-muted)]">{presetCsv(s.quantity_presets) || '—'}</span> },
+    { header: 'Qty presets', render: (s) => <span className="text-[var(--color-muted)]">{presetCsv(s.quantity_presets) || 'N/A'}</span> },
     { header: 'Shown in app', render: (s) => on(s.active) },
   ]
   const finishCols: Column<Finish>[] = [
@@ -223,7 +223,7 @@ export default function Catalogue() {
     { name: 'blurb_ar', label: 'Description (Arabic)', colSpan: 2 },
     { name: 'icon_key', label: 'Icon', type: 'select', required: true, options: ICON_OPTS },
     { name: 'size_groups', label: 'Size groups (comma-separated)', required: true, placeholder: 'print, framed' },
-    { name: 'quantity_presets', label: 'Quantity options', placeholder: 'e.g. 6, 8, 10 — leave empty for 1–20 stepper' },
+    { name: 'quantity_presets', label: 'Quantity options', placeholder: 'e.g. 6, 8, 10: leave empty for 1–20 stepper' },
     { name: 'edit_fee', label: 'Extra edit fee (EGP)', type: 'number', placeholder: '0 = print price only' },
     { name: 'turnaround_hours', label: 'Turnaround (hours)', type: 'number', required: true },
     { name: 'sort', label: 'Order in studio grid', type: 'number' },
@@ -254,7 +254,7 @@ export default function Catalogue() {
       <div>
         <PageHeader
           title="Studio services"
-          subtitle="Cards on the Studio tab — titles, descriptions, icons, and which print sizes appear. Turn a service off to hide it."
+          subtitle="Cards on the Studio tab: titles, descriptions, icons, and which print sizes appear. Turn a service off to hide it."
         />
         <DataTable
           rows={services.data ?? []}
@@ -270,7 +270,7 @@ export default function Catalogue() {
       </div>
 
       <div>
-        <PageHeader title="Print sizes" subtitle="What customers pick on the configure screen — label, price, and optional quantity presets per size." />
+        <PageHeader title="Print sizes" subtitle="What customers pick on the configure screen: label, price, and optional quantity presets per size." />
         <DataTable
           rows={sizes.data ?? []}
           getId={(s) => s.id}
@@ -287,7 +287,7 @@ export default function Catalogue() {
       <div>
         <PageHeader
           title="Print finish"
-          subtitle="Glossy / matte (paper coating) on the configure screen — add or rename options here."
+          subtitle="Glossy / matte (paper coating) on the configure screen: add or rename options here."
         />
         <DataTable
           rows={finishes.data ?? []}
@@ -303,7 +303,7 @@ export default function Catalogue() {
       </div>
 
       <div>
-        <PageHeader title="In-app copy" subtitle="Studio subtitle and configure-screen messages — English and Arabic. Also listed under Settings → App copy." />
+        <PageHeader title="In-app copy" subtitle="Studio subtitle and configure-screen messages: English and Arabic. Also listed under Settings → App copy." />
         <Panel className="divide-y divide-[var(--color-border)] p-5">
           {copyRows.length === 0 && <p className="text-sm text-[var(--color-muted)]">Run migration 0019 or add rows in Settings.</p>}
           {copyRows.map((row) => (
@@ -315,7 +315,7 @@ export default function Catalogue() {
       <FormDrawer
         open={svcMode !== null}
         onClose={closeSvc}
-        title={svcMode === 'add' ? 'New studio service' : `Edit — ${editSvc?.title_en ?? editSvc?.id ?? ''}`}
+        title={svcMode === 'add' ? 'New studio service' : `Edit: ${editSvc?.title_en ?? editSvc?.id ?? ''}`}
         fields={SVC_FIELDS}
         initial={
           svcMode === 'edit' && editSvc
@@ -369,7 +369,7 @@ export default function Catalogue() {
       <FormDrawer
         open={finishMode !== null}
         onClose={closeFinish}
-        title={finishMode === 'add' ? 'New finish' : `Edit finish — ${editFinish?.label_en ?? ''}`}
+        title={finishMode === 'add' ? 'New finish' : `Edit finish: ${editFinish?.label_en ?? ''}`}
         fields={FINISH_FIELDS}
         initial={
           finishMode === 'edit' && editFinish

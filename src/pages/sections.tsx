@@ -84,7 +84,7 @@ export function Moderation() {
     <div>
       <PageHeader
         title="Uploads"
-        subtitle="Review photos for policy. Automatic scan only blocks non-image files — approve here if a good photo was flagged by mistake."
+        subtitle="Review photos for policy. Automatic scan only blocks non-image files: approve here if a good photo was flagged by mistake."
       />
       <UploadScanPanel />
       <DataTable rows={rows} getId={(u) => u.id} columns={columns} loading={isLoading}
@@ -95,7 +95,7 @@ export function Moderation() {
       <ImageViewer
         open={!!viewing}
         onClose={() => setViewing(null)}
-        title={`Upload — ${viewing?.profiles?.display_name ?? 'Guest'}`}
+        title={`Upload: ${viewing?.profiles?.display_name ?? 'Guest'}`}
         baseName={fileName(viewing?.storage_path ?? 'upload')}
         images={viewing?.url ? [{ label: fileName(viewing.storage_path), url: viewing.url }] : []}
       />
@@ -106,7 +106,7 @@ export function Moderation() {
 const kindLabel: Record<string, string> = { fixed: 'Fixed amount', percentage: 'Percentage' }
 
 /** Discount rows store amount/usage_limit/min_order_amount as numbers and
- * expires_at as an ISO timestamp — the form only ever deals in strings, so
+ * expires_at as an ISO timestamp: the form only ever deals in strings, so
  * translate at the edge rather than threading numeric types through FormDrawer. */
 function toDiscountPatch(v: FormValues) {
   return {
@@ -153,7 +153,7 @@ export function Discounts() {
       header: 'Usage',
       render: (d) => <span className="text-[var(--color-muted)]">{d.times_used}{d.usage_limit !== null ? ` / ${d.usage_limit}` : ''}</span>,
     },
-    { header: 'Min. order', render: (d) => <span className="text-[var(--color-muted)]">{d.min_order_amount !== null ? `${d.min_order_amount} EGP` : '—'}</span> },
+    { header: 'Min. order', render: (d) => <span className="text-[var(--color-muted)]">{d.min_order_amount !== null ? `${d.min_order_amount} EGP` : ', '}</span> },
     { header: 'Expires', render: (d) => <span className="text-[var(--color-muted)]">{d.expires_at ? new Date(d.expires_at).toLocaleDateString('en-GB') : 'Never'}</span> },
     { header: 'Active', render: (d) => <span className={'font-medium ' + (d.active ? 'text-[var(--color-success)]' : 'text-[var(--color-muted)]')}>{d.active ? 'Yes' : 'Off'}</span> },
   ]
@@ -229,7 +229,7 @@ export function Notifications() {
         </span>
       ),
     },
-    { header: 'Order', render: (n) => <span className="font-mono text-xs text-[var(--color-muted)]">{n.order_id?.slice(0, 8) ?? '—'}</span> },
+    { header: 'Order', render: (n) => <span className="font-mono text-xs text-[var(--color-muted)]">{n.order_id?.slice(0, 8) ?? 'N/A'}</span> },
     { header: 'Seen', render: (n) => <span className={n.read ? 'text-[var(--color-muted)]' : 'font-semibold text-[var(--color-accent)]'}>{n.read ? 'Read' : 'Unread'}</span> },
     { header: 'Sent', render: (n) => <span className="text-[var(--color-muted)]">{new Date(n.created_at).toLocaleString('en-GB')}</span> },
   ]
@@ -302,7 +302,7 @@ export function Settings() {
       setTimeout(() => setSavedFlash(false), 2500)
     },
     onError: (e: unknown) => {
-      setSaveError(e instanceof Error ? e.message : 'Save failed — try again or check your permissions.')
+      setSaveError(e instanceof Error ? e.message : 'Save failed: try again or check your permissions.')
     },
   })
 

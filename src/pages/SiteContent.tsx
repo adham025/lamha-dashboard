@@ -48,7 +48,7 @@ export default function SiteContent() {
     <div>
       <PageHeader
         title="Legal & site"
-        subtitle="Privacy, terms, refunds, about, and contact — same pages as the public site and the app legal links."
+        subtitle="Privacy, terms, refunds, about, and contact: same pages as the public site and the app legal links."
       />
       {isLoading && <Panel className="p-5 text-sm text-[var(--color-muted)]">Loading…</Panel>}
       <div className="grid gap-6 lg:grid-cols-3">
@@ -127,7 +127,7 @@ function FaqDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/30">
       <div className="flex h-full w-full max-w-xl flex-col bg-[var(--color-panel)] shadow-xl">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
-          <div className="font-semibold">FAQ — {row.id}</div>
+          <div className="font-semibold">FAQ: {row.id}</div>
           <button type="button" className="text-sm text-[var(--color-muted)]" onClick={onClose}>
             Close
           </button>
@@ -209,7 +209,7 @@ function EditDrawer({
       <div className="flex h-full w-full max-w-xl flex-col bg-[var(--color-panel)] shadow-xl">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
           <div>
-            <div className="font-semibold">Edit — {row.slug}</div>
+            <div className="font-semibold">Edit: {row.slug}</div>
             <div className="text-xs text-[var(--color-muted)]">{path}</div>
           </div>
           <button type="button" className="text-sm text-[var(--color-muted)]" onClick={onClose}>
@@ -253,7 +253,7 @@ function EditFields({
           />
         </Field>
       )}
-      <Field label="Body (English) — Markdown">
+      <Field label="Body (English): Markdown">
         <textarea
           rows={12}
           className={area + ' resize-y font-mono text-xs'}
@@ -261,7 +261,7 @@ function EditFields({
           onChange={(e) => set({ body_en: e.target.value })}
         />
       </Field>
-      <Field label="Body (Arabic) — Markdown">
+      <Field label="Body (Arabic): Markdown">
         <textarea
           dir="rtl"
           rows={12}

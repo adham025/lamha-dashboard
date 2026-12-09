@@ -57,13 +57,12 @@ function HeroCopy({ t }: { t: (k: string) => string }) {
   return (
     <div>
       <p className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--color-brand)]">{t('hero.kicker')}</p>
-      <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">
+      <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[var(--color-ink)] sm:text-4xl lg:text-[2.75rem]">
         {t('hero.title')}
         <br />
-        <em className="not-italic text-[var(--color-accent)]">{t('hero.titleAccent')}</em>
+        <span className="hero-title-accent">{t('hero.titleAccent')}</span>
       </h1>
-      <p className="mt-4 text-base font-medium text-[var(--color-ink)]">{t('hero.lead')}</p>
-      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--color-muted)]">{t('hero.body')}</p>
+      <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[var(--color-muted)]">{t('hero.body')}</p>
       <div className="mt-8">
         <p className="mb-3 text-sm font-semibold text-[var(--color-ink)]">{t('download.label')}</p>
         <StoreBadges />

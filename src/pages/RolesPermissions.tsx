@@ -91,7 +91,7 @@ export default function RolesPermissions() {
     <div className="space-y-6">
       <PageHeader
         title="Role permissions"
-        subtitle="Tick what each role can do per screen — list, view, create, edit, delete. Super roles always have everything."
+        subtitle="Tick what each role can do per screen: list, view, create, edit, delete. Super roles always have everything."
       />
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-sm text-[var(--color-muted)]">Role</label>
@@ -108,7 +108,7 @@ export default function RolesPermissions() {
         </select>
         {selected?.is_super && (
           <span className="rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-accent)]">
-            Super — all permissions
+            Super: all permissions
           </span>
         )}
         {can('role_permissions', 'edit') && (

@@ -1,4 +1,4 @@
-# Lamha — Admin Dashboard
+# Lamha: Admin Dashboard
 
 The staff console for **Lamha**, the photo-editing and print service. React 19 +
 Vite + TypeScript + Tailwind 4 + TanStack Query/Table + Recharts +
@@ -26,7 +26,7 @@ npm run dev
 
 > Only the anon key belongs here. The `service_role` key must never reach the
 > browser bundle. Every order action goes through role-checked database
-> functions (`staff_set_order_status`, `staff_attach_result`) — not through
+> functions (`staff_set_order_status`, `staff_attach_result`): not through
 > direct table writes.
 
 ## Deploy to Vercel
@@ -36,7 +36,7 @@ npm run dev
    auto-detects **Vite** (build `npm run build`, output `dist`).
 3. Add env vars under **Settings → Environment Variables**:
    - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (required)
-   - `VITE_SITE_URL` — your canonical URL (e.g. `https://lamha-zeta.vercel.app`) for link previews & sitemap (optional on Vercel if `VERCEL_URL` is set at build time).
+   - `VITE_SITE_URL`: your canonical URL (e.g. `https://lamha-zeta.vercel.app`) for link previews & sitemap (optional on Vercel if `VERCEL_URL` is set at build time).
 4. Deploy. `vercel.json` already rewrites all routes to `index.html` for the SPA. Link previews use `public/og.png` + meta tags in `index.html`.
 
 The public Privacy / Terms / Refund pages the app links to are served from this
@@ -52,10 +52,10 @@ No credentials are kept in this repo.
 
 | Role | Pages |
 |------|-------|
-| `support` — Payments & support | Payments, All orders, Customers, Uploads, Discounts, Notifications |
-| `studio` — Editing | Editing, All orders, Customers, Uploads |
-| `print_ops` — Print & delivery | Print & delivery, All orders |
-| `super_admin` — Owner | Everything, plus Services & prices, Reports, Team, Settings |
+| `support`: Payments & support | Payments, All orders, Customers, Uploads, Discounts, Notifications |
+| `studio`: Editing | Editing, All orders, Customers, Uploads |
+| `print_ops`: Print & delivery | Print & delivery, All orders |
+| `super_admin`: Owner | Everything, plus Services & prices, Reports, Team, Settings |
 
 The same limits are enforced in the database; hiding a button is only a courtesy.
 
@@ -63,17 +63,17 @@ The same limits are enforced in the database; hiding a button is only a courtesy
 
 | Stage | Who | Where |
 |-------|-----|-------|
-| Customer sends the InstaPay screenshot | — | — |
+| Customer sends the InstaPay screenshot |: |: |
 | Approve or reject the payment | `support` | **Payments** |
 | Take photos to a partner studio, mark as editing | `studio` | **Editing** |
 | Upload the edited file(s), send for customer review | `studio` | **Editing** |
 | Customer approves, or asks for changes (back to Editing) | customer | app |
 | Print, mark out for delivery | `print_ops` | **Print & delivery** |
-| Delivered — record cash collected | `print_ops` | **Print & delivery** |
+| Delivered: record cash collected | `print_ops` | **Print & delivery** |
 
 Passport / ID orders get a sheet tool in the order panel that tiles the finished
 4×6 cm photo onto a 300 dpi print sheet. The studio name and cost fields are
-internal — customers never see them.
+internal: customers never see them.
 
 ## Settings that run the shop
 

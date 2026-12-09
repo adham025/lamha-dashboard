@@ -2,7 +2,7 @@
 # "LF will be replaced by CRLF" churn and keeps diffs clean across machines.
 * text=auto eol=lf
 
-# Binary assets — never touch line endings.
+# Binary assets: never touch line endings.
 *.png  binary
 *.jpg  binary
 *.jpeg binary

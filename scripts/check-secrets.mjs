@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Pre-commit secret guard. Blocks privileged Supabase JWTs (service_role),
-// private-key blocks, provider secret keys, and real .env files — while
+// private-key blocks, provider secret keys, and real .env files: while
 // ALLOWING the public anon key (role=anon), which is meant to ship.
 import { execSync } from 'node:child_process'
 
@@ -42,7 +42,7 @@ for (const line of added) {
   for (const tok of line.match(jwtRe) || []) {
     const role = roleOf(tok)
     if (role && role !== 'anon') {
-      problems.push(`privileged Supabase JWT (role=${role}) — service_role must never be committed`)
+      problems.push(`privileged Supabase JWT (role=${role}): service_role must never be committed`)
     }
   }
   if (/-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/.test(line)) {
@@ -53,7 +53,7 @@ for (const line of added) {
 }
 
 if (problems.length) {
-  console.error('\n❌  Commit blocked — possible secret detected:')
+  console.error('\n❌  Commit blocked: possible secret detected:')
   for (const p of [...new Set(problems)]) console.error('   • ' + p)
   console.error(
     '\nThe public anon key (role=anon) is allowed. If this is truly a false\n' +
