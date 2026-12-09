@@ -14,38 +14,33 @@
     "kicker": "Print studio, delivered",
     "title": "Your photo perfected.",
     "titleAccent": "Printed. Delivered.",
-    "lead": "The same flow as the Lamha app — upload, approve edits, and track delivery.",
-    "body": "Passport sheets, restored memories, and studio portraits — edited by hand, printed with care, brought to your door.",
-    "proof1": "Human editing",
+    "body": "Passport sheets, restored memories, and studio portraits. Printed with care and brought to your door.",
+    "proof1": "Studio editing",
     "proof2": "Approve before print",
     "proof3": "Delivered in Egypt"
   },
   "journey": {
-    "kicker": "Inside the app",
+    "kicker": "How it works",
     "title": "From your phone to your door.",
-    "subtitle": "No studio visit. Pick a service, upload a photo, approve the edit, and follow the order in the app.",
-    "demoLabel": "Lamha app",
+    "subtitle": "No studio visit. Pick a service, upload a photo, approve the edit, and track every step in Orders.",
     "screenStudio": "Studio",
     "screenStudioHint": "Choose service & upload your photo",
     "upload": "Upload",
     "edit": "Studio edits your photo",
     "approve": "You approve the edit",
     "deliver": "Print & deliver",
-    "proof1": "Guest mode — no account needed to start",
-    "proof2": "You approve before print",
-    "proof3": "Track every order step",
     "steps": {
       "upload": {
         "title": "Pick & upload",
-        "body": "Passport, restore, portrait — choose size and finish in Studio, just like the app."
+        "body": "Passport, restore, or portrait. Choose size and finish in Studio."
       },
       "edit": {
-        "title": "Human editing",
-        "body": "Our studio team edits by hand. You review the preview in the app."
+        "title": "Studio editing",
+        "body": "Your photo is edited in our studio. Review the preview before anything prints."
       },
       "approve": {
         "title": "You approve",
-        "body": "Request changes or approve — nothing prints until you are happy."
+        "body": "Request changes or approve. Nothing prints until you are happy."
       },
       "track": {
         "title": "Print & deliver",
@@ -55,17 +50,17 @@
   },
   "services": {
     "title": "Services",
-    "subtitle": "Choose what you need in the app — restore, documents, portraits, and more."
+    "subtitle": "Restore, documents, portraits, and more. Pick what you need in Studio."
   },
   "faq": {
     "kicker": "Questions",
     "title": "Quick answers",
-    "subtitle": "How Lamha works — human editing, printing, and delivery."
+    "subtitle": "How Lamha works: editing, printing, and delivery."
   },
   "download": {
     "title": "Download Lamha",
-    "body": "Store links go live when we publish — badges work as soon as you add URLs in Settings.",
-    "label": "Download the app"
+    "body": "Available on Google Play and the App Store.",
+    "label": "Get Lamha"
   },
   "footer": {
     "privacy": "Privacy",
@@ -74,7 +69,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "subtitle": "Human editing, partner-lab print, and delivery in one app."
+    "subtitle": "Partner-lab print and delivery from upload to doorstep."
   },
   "legal": {
     "subtitle": "Please read this carefully. Arabic and English versions are both available."
@@ -89,8 +84,8 @@
   "cards": {
     "restore": { "title": "Restore old photos", "blurb": "Scratches, creases, and fading on family prints." },
     "passport": { "title": "Passport & national ID", "blurb": "Official size, white background, ready to submit." },
-    "retouch": { "title": "Portrait retouch", "blurb": "Natural studio polish — not filters." },
-    "cartoon": { "title": "Cartoon portrait", "blurb": "Fun hand-drawn style, printed." },
+    "retouch": { "title": "Portrait retouch", "blurb": "Natural studio polish, not filters." },
+    "cartoon": { "title": "Cartoon portrait", "blurb": "Illustrated style, printed." },
     "headshot": { "title": "Pro headshot", "blurb": "CV and profile-ready." },
     "wedding": { "title": "Wedding glam", "blurb": "Real wedding photos, studio-quality retouch." }
   }

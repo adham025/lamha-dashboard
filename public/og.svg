@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#f0e5f8"/>
-  <rect width="1200" height="630" fill="url(#bg)" opacity="0.35"/>
+  <rect width="1200" height="630" fill="#f9f9f9"/>
+  <rect width="1200" height="630" fill="url(#bg)" opacity="0.5"/>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6c358e" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#ffcc54" stop-opacity="0.2"/>
+      <stop stop-color="#f2c55c" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
     </linearGradient>
   </defs>
   <g transform="translate(600 175)">
-    <rect x="-80" y="-80" width="160" height="160" rx="36" fill="#6C358E"/>
-    <g fill="none" stroke="#FFCC54" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2) scale(0.92)">
+    <rect x="-80" y="-80" width="160" height="160" rx="36" fill="#202020"/>
+    <g fill="none" stroke="#F2C55C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2) scale(0.92)">
       <path d="M20 35 V23 Q20 20 23 20 H35"/>
       <path d="M65 20 H77 Q80 20 80 23 V35"/>
       <path d="M80 65 V77 Q80 80 77 80 H65"/>
       <path d="M35 80 H23 Q20 80 20 77 V65"/>
     </g>
-    <circle cx="0" cy="2" r="24" fill="#FFCC54"/>
+    <circle cx="0" cy="2" r="24" fill="#F2C55C"/>
   </g>
-  <text x="600" y="340" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="72" font-weight="800" fill="#1b2027">Lamha</text>
-  <text x="600" y="410" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="32" font-weight="500" fill="#6c358e">Photo editing &amp; print · Delivered in Egypt</text>
-  <text x="600" y="460" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="24" font-weight="400" fill="#8793a8">Arabic &amp; English · Human editors · InstaPay</text>
+  <text x="600" y="340" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="72" font-weight="800" fill="#202020">Lamha</text>
+  <text x="600" y="410" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="32" font-weight="500" fill="#202020">Photo editing &amp; print · Delivered in Egypt</text>
+  <text x="600" y="460" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="24" font-weight="400" fill="#666666">Arabic &amp; English · Print delivery · Egypt</text>
 </svg>

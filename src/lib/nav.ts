@@ -25,7 +25,7 @@ export type NavItem = {
   to: string
   label: string
   icon: LucideIcon
-  /** Permission resource — needs `list` to show in the sidebar (Zad-style). */
+  /** Permission resource: needs `list` to show in the sidebar (Zad-style). */
   resource: string
 }
 

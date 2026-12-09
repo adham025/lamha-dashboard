@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { stripEmDash } from './stripEmDash'
 
 export type CmsPage = {
   slug: string
@@ -19,7 +20,15 @@ export async function fetchPublicCmsPage(slug: string): Promise<CmsPage | null> 
     .eq('slug', slug)
     .maybeSingle()
   if (error) throw error
-  return data as CmsPage | null
+  if (!data) return null
+  const row = data as CmsPage
+  return {
+    ...row,
+    title_en: stripEmDash(row.title_en),
+    title_ar: stripEmDash(row.title_ar),
+    body_en: stripEmDash(row.body_en),
+    body_ar: stripEmDash(row.body_ar),
+  }
 }
 
 export async function fetchPublicCmsPages(): Promise<CmsPage[]> {

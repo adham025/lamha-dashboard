@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { stripEmDash } from './stripEmDash'
 
 export type FaqItem = {
   id: string
@@ -17,5 +18,11 @@ export async function fetchPublicFaq(): Promise<FaqItem[]> {
     .eq('active', true)
     .order('sort', { ascending: true })
   if (error) throw error
-  return (data ?? []) as FaqItem[]
+  return ((data ?? []) as FaqItem[]).map((row) => ({
+    ...row,
+    question_en: stripEmDash(row.question_en),
+    question_ar: stripEmDash(row.question_ar),
+    answer_en: stripEmDash(row.answer_en),
+    answer_ar: stripEmDash(row.answer_ar),
+  }))
 }

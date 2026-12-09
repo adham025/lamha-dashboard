@@ -51,8 +51,8 @@ const QUEUES: Record<'payments' | 'editing' | 'print', QueueConfig> = {
       { header: 'Order', render: code },
       { header: 'Customer', render: customer },
       { header: 'Deposit', render: (o) => <span className="font-semibold tabular-nums">{EGP(o.deposit_amount)} EGP</span> },
-      { header: 'Reference', render: (o) => <span className="font-mono text-xs">{o.payment_reference ?? '—'}</span> },
-      { header: 'Waiting', render: (o) => <span className="text-[var(--color-muted)]">{o.payment_submitted_at ? ago(o.payment_submitted_at) : '—'}</span> },
+      { header: 'Reference', render: (o) => <span className="font-mono text-xs">{o.payment_reference ?? 'N/A'}</span> },
+      { header: 'Waiting', render: (o) => <span className="text-[var(--color-muted)]">{o.payment_submitted_at ? ago(o.payment_submitted_at) : ', '}</span> },
     ],
   },
   editing: {
@@ -65,13 +65,13 @@ const QUEUES: Record<'payments' | 'editing' | 'print', QueueConfig> = {
       { header: 'Customer', render: customer },
       { header: 'What', render: () => null },
       { header: 'Status', render: (o) => chip(o.status) },
-      { header: 'Studio', render: (o) => <span className="text-[var(--color-muted)]">{one(o.order_internal)?.studio_name ?? '—'}</span> },
+      { header: 'Studio', render: (o) => <span className="text-[var(--color-muted)]">{one(o.order_internal)?.studio_name ?? 'N/A'}</span> },
       { header: 'Age', render: waiting },
     ],
   },
   print: {
     title: 'Print & delivery',
-    subtitle: 'Approved orders to print, and orders out for delivery — record the cash you collect.',
+    subtitle: 'Approved orders to print, and orders out for delivery: record the cash you collect.',
     statuses: ['approved', 'in_production', 'shipped'],
     empty: 'Nothing to print or deliver.',
     columns: [
@@ -79,7 +79,7 @@ const QUEUES: Record<'payments' | 'editing' | 'print', QueueConfig> = {
       { header: 'Customer', render: customer },
       { header: 'What', render: () => null },
       { header: 'Status', render: (o) => chip(o.status) },
-      { header: 'Area', render: (o) => <span className="text-[var(--color-muted)]">{one(o.addresses)?.governorate ?? '—'}</span> },
+      { header: 'Area', render: (o) => <span className="text-[var(--color-muted)]">{one(o.addresses)?.governorate ?? 'N/A'}</span> },
       { header: 'Cash due', render: (o) => <span className="font-semibold tabular-nums">{EGP(o.balance_due)} EGP</span> },
     ],
   },
@@ -119,7 +119,7 @@ export const Payments = () => <Queue cfg={QUEUES.payments} />
 export const Editing = () => <Queue cfg={QUEUES.editing} />
 export const PrintDelivery = () => <Queue cfg={QUEUES.print} />
 
-/** Every order, any status — the place to look something up. */
+/** Every order, any status: the place to look something up. */
 export function AllOrders() {
   const { can } = useStaffPermissions()
   const labels = useServiceLabels().data

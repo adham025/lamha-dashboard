@@ -1,6 +1,5 @@
-import { CheckCircle2, Smartphone, Sparkles, Truck } from 'lucide-react'
+import { Smartphone, Sparkles, Truck, CheckCircle2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { ICON_STROKE } from '../../lib/icons'
 import IconTile from './IconTile'
 import SectionHeading from './SectionHeading'
 
@@ -23,12 +22,9 @@ export default function AppJourneySection() {
           description={t('journey.subtitle')}
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
+          {steps.map((step) => (
             <article key={step.key} className="journey-step">
-              <div className="flex items-start justify-between gap-2">
-                <IconTile icon={step.icon} />
-                <span className="text-xs font-bold tabular-nums text-[var(--color-muted)]">{index + 1}</span>
-              </div>
+              <IconTile icon={step.icon} />
               <h3 className="mt-3 text-base font-bold text-[var(--color-ink)]">
                 {t(`journey.steps.${step.key}.title`)}
               </h3>
@@ -37,20 +33,6 @@ export default function AppJourneySection() {
               </p>
             </article>
           ))}
-        </div>
-        <div className="proof-row mt-8">
-          <span>
-            <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
-            {t('journey.proof1')}
-          </span>
-          <span>
-            <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
-            {t('journey.proof2')}
-          </span>
-          <span>
-            <CheckCircle2 size={16} strokeWidth={ICON_STROKE} className="text-[var(--color-brand)]" />
-            {t('journey.proof3')}
-          </span>
         </div>
       </div>
     </section>

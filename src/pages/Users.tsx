@@ -36,9 +36,9 @@ export default function Users() {
   })
 
   const columns: Column<Profile>[] = [
-    { header: 'Name', render: (p) => <span className="font-medium">{p.display_name || '—'}</span> },
-    { header: 'Email', render: (p) => <span className="text-[var(--color-muted)]">{p.email ?? '—'}</span> },
-    { header: 'Sign-up', render: (p) => <span className="text-[var(--color-muted)]">{p.auth_method ?? '—'}</span> },
+    { header: 'Name', render: (p) => <span className="font-medium">{p.display_name || 'N/A'}</span> },
+    { header: 'Email', render: (p) => <span className="text-[var(--color-muted)]">{p.email ?? 'N/A'}</span> },
+    { header: 'Sign-up', render: (p) => <span className="text-[var(--color-muted)]">{p.auth_method ?? 'N/A'}</span> },
     { header: 'Joined', render: (p) => <span className="text-[var(--color-muted)]">{new Date(p.created_at).toLocaleDateString('en-GB')}</span> },
   ]
 

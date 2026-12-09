@@ -39,15 +39,15 @@ export default function Overview() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {todos.map((t) => (
           <Link key={t.label} to={t.to} className="block">
-            <StatCard label={t.label} value={loading ? '—' : String(t.n)} hint={t.hint} />
+            <StatCard label={t.label} value={loading ? '…' : String(t.n)} hint={t.hint} />
           </Link>
         ))}
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <StatCard label="At the studio" value={loading ? '—' : String(inEditing)} hint="being edited" />
-        <StatCard label="Waiting for customers" value={loading ? '—' : String(waitingCustomer)} hint="preview sent, no answer yet" />
-        <StatCard label="Cash to collect" value={loading ? '—' : EGP(owed)} hint="balances on approved orders" />
+        <StatCard label="At the studio" value={loading ? '…' : String(inEditing)} hint="being edited" />
+        <StatCard label="Waiting for customers" value={loading ? '…' : String(waitingCustomer)} hint="preview sent, no answer yet" />
+        <StatCard label="Cash to collect" value={loading ? '…' : EGP(owed)} hint="balances on approved orders" />
       </div>
 
       {!loading && all.length === 0 && (

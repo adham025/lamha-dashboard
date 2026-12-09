@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#6C358E"/>
-  <g fill="none" stroke="#FFCC54" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 16) scale(0.19) translate(-50 -50)">
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#202020"/>
+  <g fill="none" stroke="#F2C55C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 16) scale(0.19) translate(-50 -50)">
     <path d="M20 35 V23 Q20 20 23 20 H35"/>
     <path d="M65 20 H77 Q80 20 80 23 V35"/>
     <path d="M80 65 V77 Q80 80 77 80 H65"/>
     <path d="M35 80 H23 Q20 80 20 77 V65"/>
   </g>
-  <circle cx="16" cy="16" r="3.25" fill="#FFCC54"/>
+  <circle cx="16" cy="16" r="3.25" fill="#F2C55C"/>
 </svg>

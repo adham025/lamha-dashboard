@@ -68,7 +68,7 @@ export default function Roles() {
   const del = useMutation({
     mutationFn: async (ids: string[]) => {
       const blocked = (roles.data ?? []).filter((r) => ids.includes(r.id) && r.is_system)
-      if (blocked.length) throw new Error('Built-in roles cannot be deleted — turn off team accounts instead.')
+      if (blocked.length) throw new Error('Built-in roles cannot be deleted: turn off team accounts instead.')
       return deleteRows('staff_roles', ids)
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['staff_roles'] }),
@@ -105,7 +105,7 @@ export default function Roles() {
     <div>
       <PageHeader
         title="Roles"
-        subtitle="Create job roles for your team. Assign permissions on the Role permissions page — same idea as Zad."
+        subtitle="Create job roles for your team. Assign permissions on the Role permissions page: same idea as Zad."
       />
       <DataTable
         rows={roles.data ?? []}
@@ -121,7 +121,7 @@ export default function Roles() {
       <FormDrawer
         open={mode !== null}
         onClose={close}
-        title={mode === 'add' ? 'New role' : `Edit — ${editing?.name ?? ''}`}
+        title={mode === 'add' ? 'New role' : `Edit: ${editing?.name ?? ''}`}
         fields={fields}
         initial={
           mode === 'edit' && editing

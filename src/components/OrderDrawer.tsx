@@ -40,7 +40,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 
 /**
  * The full order, with only the actions the signed-in role may take at the
- * order's current status. The database enforces the same rules — this just
+ * order's current status. The database enforces the same rules: this just
  * keeps buttons out of sight that would be refused.
  */
 export function OrderDrawer({
@@ -112,13 +112,13 @@ export function OrderDrawer({
 
           <Section title="Customer">
             <Row label="Name" value={customerName(o)} />
-            <Row label="Email" value={one(o.profiles)?.email ?? '—'} />
-            <Row label="Phone" value={one(o.addresses)?.delivery_phone ?? '—'} />
+            <Row label="Email" value={one(o.profiles)?.email ?? 'N/A'} />
+            <Row label="Phone" value={one(o.addresses)?.delivery_phone ?? 'N/A'} />
           </Section>
 
           <Section title="Payment">
             <Row label="Deposit to receive" value={EGP(o.deposit_amount)} />
-            <Row label="Transfer reference" value={<span className="font-mono">{o.payment_reference ?? '—'}</span>} />
+            <Row label="Transfer reference" value={<span className="font-mono">{o.payment_reference ?? 'N/A'}</span>} />
             <Row label="Order code (in transfer note)" value={<span className="font-mono">{shortId(o.id)}</span>} />
             {o.payment_submitted_at && <Row label="Proof sent" value={when(o.payment_submitted_at)} />}
             {o.payment_reject_reason && <Row label="Last rejection" value={o.payment_reject_reason} />}
@@ -134,7 +134,7 @@ export function OrderDrawer({
             {o.status === 'payment_review' && canReview && (
               <div className="mt-3 space-y-2">
                 <button className={primary + ' w-full'} disabled={run.isPending} onClick={() => go('deposit_paid')}>
-                  Payment received — approve
+                  Payment received: approve
                 </button>
                 <textarea
                   className={inputCls}
@@ -205,7 +205,7 @@ export function OrderDrawer({
             <div className="space-y-2">
               {o.status === 'deposit_paid' && canEdit && (
                 <button className={primary + ' w-full'} disabled={run.isPending} onClick={() => go('editing')}>
-                  Photos sent to the studio — mark as editing
+                  Photos sent to the studio: mark as editing
                 </button>
               )}
               {(o.status === 'editing' || o.status === 'revision_requested') && canEdit && (
@@ -224,7 +224,7 @@ export function OrderDrawer({
               )}
               {o.status === 'revision_requested' && canEdit && (
                 <button className={btn + ' w-full border border-[var(--color-border)]'} disabled={run.isPending} onClick={() => go('editing')}>
-                  Back to studio — mark as editing
+                  Back to studio: mark as editing
                 </button>
               )}
               {o.status === 'preview_ready' && (
@@ -243,7 +243,7 @@ export function OrderDrawer({
               {o.status === 'shipped' && canPrint && (
                 <>
                   <label className="block text-xs text-[var(--color-muted)]">
-                    Cash collected (EGP) — defaults to the balance, {EGP(o.balance_due)}
+                    Cash collected (EGP): defaults to the balance, {EGP(o.balance_due)}
                     <input className={inputCls + ' mt-1'} type="number" value={cod} placeholder={String(Math.round(o.balance_due))} onChange={(e) => setCod(e.target.value)} />
                   </label>
                   <button className={primary + ' w-full'} disabled={run.isPending} onClick={() => go('delivered', undefined, cod === '' ? undefined : Number(cod))}>
@@ -292,7 +292,7 @@ function ItemCard({
     <div className="rounded-xl border border-[var(--color-border)] p-3">
       <div className="mb-2 flex items-center justify-between text-sm">
         <span className="font-semibold">{labelFor(serviceLabels, item.service_id)}</span>
-        <span className="text-[var(--color-muted)]">{item.size_id} · {item.finish ?? '—'} · ×{item.quantity}</span>
+        <span className="text-[var(--color-muted)]">{item.size_id} · {item.finish ?? 'N/A'} · ×{item.quantity}</span>
       </div>
       {item.note && <p className="mb-2 rounded-lg bg-[var(--color-bg)] px-3 py-2 text-sm">“{item.note}”</p>}
 
@@ -353,7 +353,7 @@ function InternalSection({ order, onSaved, onError }: { order: OrderFull; onSave
     onError: (e) => onError(explain(e)),
   })
   return (
-    <Section title="Internal — customers never see this">
+    <Section title="Internal: customers never see this">
       <div className="grid grid-cols-2 gap-3">
         <label className="text-xs text-[var(--color-muted)]">
           Partner studio

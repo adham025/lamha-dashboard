@@ -75,7 +75,7 @@ export default function Studios() {
   })
 
   const columns: Column<StaffMember>[] = [
-    { header: 'Name', render: (s) => <span className="font-medium">{s.full_name || '—'}</span> },
+    { header: 'Name', render: (s) => <span className="font-medium">{s.full_name || 'N/A'}</span> },
     { header: 'Email', render: (s) => <span className="text-[var(--color-muted)]">{s.email}</span> },
     { header: 'Role', render: (s) => <span className="font-medium">{roleLabel[s.role] ?? s.role}</span> },
     { header: 'Status', render: (s) => <span className={'text-sm font-medium ' + (s.active ? 'text-[var(--color-success)]' : 'text-[var(--color-muted)]')}>{s.active ? 'Active' : 'Disabled'}</span> },
@@ -87,7 +87,7 @@ export default function Studios() {
 
   return (
     <div>
-      <PageHeader title="Team" subtitle="Dashboard logins. Pick a role — permissions are configured under Roles and Role permissions." />
+      <PageHeader title="Team" subtitle="Dashboard logins. Pick a role: permissions are configured under Roles and Role permissions." />
       <DataTable
         rows={data ?? []}
         getId={(s) => s.id}

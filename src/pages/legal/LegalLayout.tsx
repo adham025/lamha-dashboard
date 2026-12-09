@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 
 export type Lang = 'en' | 'ar'
 
-/** Public, unauthenticated page shell for legal docs (privacy/terms/refund) —
+/** Public, unauthenticated page shell for legal docs (privacy/terms/refund) , 
  * opened straight from the mobile app's Profile screen, so no dashboard chrome,
  * no auth check, just a clean readable page matching the brand. Bilingual:
  * the mobile app can deep-link straight to a language via ?lang=ar, and a

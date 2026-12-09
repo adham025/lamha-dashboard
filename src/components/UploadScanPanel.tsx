@@ -43,7 +43,7 @@ export default function UploadScanPanel() {
             )}
             {run.isError && (
               <p className="mt-2 text-xs text-[var(--color-danger)]">
-                {run.error instanceof Error ? run.error.message : 'Scan failed — deploy scan-uploads and sign in as staff.'}
+                {run.error instanceof Error ? run.error.message : 'Scan failed: deploy scan-uploads and sign in as staff.'}
               </p>
             )}
           </div>

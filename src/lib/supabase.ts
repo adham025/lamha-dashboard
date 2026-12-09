@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Anon key only — the dashboard authenticates a staff user and reads via RLS
+// Anon key only: the dashboard authenticates a staff user and reads via RLS
 // (staff-role policies, added in a later migration) or an admin Edge Function.
 // The service_role key NEVER ships to the browser.
 const url = import.meta.env.VITE_SUPABASE_URL as string
